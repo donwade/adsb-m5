@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <M5Core2.h>
 #include <ArduinoJson.h>
 #include <WiFiManager.h>
 
@@ -27,8 +28,10 @@ AircraftManager aircraftManager(configServer, authHandler, http, tft);
 
 void setup()
 {
+  M5.begin();
+
   Serial.begin(115200);
-  // delay(1000); // avoids immediate serial output being cut off - uncomment if needed
+  delay(1000); // avoids immediate serial output being cut off - uncomment if needed
 
   // initialise LGFX + screen
   tft.init();
