@@ -1,9 +1,13 @@
+#define LGFX_USE_V1
+#include <M5Unified.h>
+
 #include <Arduino.h>
-#include <M5Core2.h>
 #include <ArduinoJson.h>
 #include <WiFiManager.h>
 
-#include "LGFX.h"
+//#include "LGFX.h"
+#include "M5GFX.h"
+
 #include "WiFiManagerHelpers.h"
 #include "ConfigurationWebServer.h"
 #include "HttpRequestManager.h"
@@ -13,10 +17,11 @@
 #include "models/Aircraft.h"
 #include "models/TrackedAircraft.h"
 
+
 constexpr int SCREEN_SIZE = 240;
 constexpr int SCREEN_SIZE_DIV_2 = (SCREEN_SIZE / 2);
 
-LGFX tft;
+M5GFX tft;
 LGFX_Sprite backbuffer(&tft);
 
 WiFiManager wm;
@@ -26,17 +31,19 @@ OpenSkyAuthTokenHandler authHandler(http);
 
 AircraftManager aircraftManager(configServer, authHandler, http, tft);
 
+
 void setup()
 {
   M5.begin();
-
+  M5.Lcd.getRotation();
+  
   Serial.begin(115200);
   delay(1000); // avoids immediate serial output being cut off - uncomment if needed
 
   // initialise LGFX + screen
   tft.init();
   tft.setRotation(2); // portrait, flipped 180
-
+  
   backbuffer.setColorDepth(8);
   backbuffer.createSprite(SCREEN_SIZE, SCREEN_SIZE);
 

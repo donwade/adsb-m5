@@ -1,7 +1,7 @@
 #pragma once
 
 #include <utility>
-#include "LGFX.h"
+//#include "LGFX.h"
 
 void DrawScanLines(LGFX_Sprite& buf, const int x0, const int y0, const int x1, const int y1, const int thickness, const int trailBrightness, const int spacing, const int lineWidth = 1, const float maxRadius = -1)
 {

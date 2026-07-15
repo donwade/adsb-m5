@@ -2,6 +2,7 @@
 
 #include <LovyanGFX.hpp>
 
+#if 0
 // LGFX config for the ESP32-2432S028R "CYD" (Cheap Yellow Display)
 // ILI9341 320x240 LCD, no touch.
 class LGFX : public lgfx::LGFX_Device
@@ -53,3 +54,82 @@ public:
         setPanel(&_panel);
     }
 };
+
+#else
+// dwade
+
+#define LGFX_USE_V1
+#include <LovyanGFX.hpp>
+
+class LGFX : public lgfx::LGFX_Device
+{
+  // 1. Declare the instances for the bus, panel, and touch system
+  lgfx::Bus_SPI        _bus_instance;
+  lgfx::Panel_ILI9342  _panel_instance; // <-- Must be declared here
+  lgfx::Touch_FT6336   _touch_instance;
+
+public:
+  LGFX(void)
+  {
+    // 2. Configure the SPI Bus
+    {
+      auto cfg = _bus_instance.config();
+      cfg.spi_host = VSPI_HOST;     // Core2 uses VSPI
+      cfg.spi_mode = 0;
+      cfg.freq_write = 40000000;    // 40MHz SPI
+      cfg.freq_read  = 16000000;
+      cfg.pin_sclk = 18;            // Core2 SCLK Pin
+      cfg.pin_mosi = 23;            // Core2 MOSI Pin
+      cfg.pin_miso = 38;            // Core2 MISO Pin
+      cfg.pin_dc   = 15;            // Core2 DC Pin
+      _bus_instance.config(cfg);
+      _panel_instance.setBus(&_bus_instance); 
+    }
+
+    // 3. Configure the Display Panel
+    {
+      auto cfg = _panel_instance.config();
+      cfg.pin_cs           =  5;    // Core2 CS Pin
+      cfg.pin_rst          = -1;    // Managed by AXP192 power management chip
+      cfg.pin_busy         = -1;
+      cfg.memory_width     = 320;
+      cfg.memory_height    = 240;
+      cfg.panel_width      = 320;
+      cfg.panel_height     = 240;
+      cfg.offset_x         =  0;
+      cfg.offset_y         =  0;
+      cfg.offset_rotation  =  0;
+      cfg.dummy_read_pixel =  8;
+      cfg.dummy_read_bits  =  1;
+      cfg.readable         = true;
+      cfg.inverted         = true;  // Core2 screen requires inversion
+      cfg.rgb_order        = false;
+      cfg.dlen_16bit       = false;
+      cfg.bus_shared       = true;
+      _panel_instance.config(cfg);
+    }
+/*
+    // 4. Configure the Touch Screen
+    {
+      auto cfg = _touch_instance.config();
+      cfg.x_min      = 0;
+      cfg.x_max      = 319;
+      cfg.y_min      = 0;
+      cfg.y_max      = 239;
+      cfg.pin_int    = 39;          // Core2 Touch INT Pin
+      cfg.bus_shared = false;
+      cfg.i2c_port   = 1;           // Core2 uses I2C port 1 for internal devices
+      cfg.i2c_addr   = 0x38;        // FT6336 I2C Address
+      cfg.pin_sda    = 21;          // Core2 Internal SDA Pin
+      cfg.pin_scl    = 22;          // Core2 Internal SCL Pin
+      cfg.freq       = 400000;      // 400kHz I2C speed
+      _touch_instance.config(cfg);
+      _panel_instance.setTouch(&_touch_instance);
+    }
+*/
+    setPanel(&_panel_instance);
+  };
+};
+
+#endif
+
