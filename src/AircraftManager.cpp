@@ -151,8 +151,17 @@ void AircraftManager::DrawAircraftInfo(LGFX_Sprite& backbuffer, int x, int y, co
     backbuffer.setTextSize(1);
     backbuffer.setTextColor(lgfx::color888(0, 128, 0));
     backbuffer.drawString(tracked.state.callsign, x + 5, y + 5);
-    backbuffer.drawString(String(tracked.state.velocity) + "m/s", x + 5, y + 5 + lineHeight);
-    backbuffer.drawString(String(tracked.state.baroAltitude) + "m", x + 5, y + 5 + lineHeight * 2);
+    backbuffer.drawString(String((int)(tracked.state.velocity * 2.23694)) + " mph", x + 5, y + 5 + lineHeight);
+
+    float altFeet = tracked.state.baroAltitude * 3.281;
+    if (altFeet < 10000)
+		backbuffer.setTextColor(lgfx::color888(0, 128, 128));
+	else if (altFeet < 25000)
+		backbuffer.setTextColor(lgfx::color888(0, 128, 0));
+	else 	
+		backbuffer.setTextColor(lgfx::color888(128, 0, 0));
+    
+    backbuffer.drawString(String((int)altFeet) + " ft", x + 5, y + 5 + lineHeight * 2);
 }
 
 void AircraftManager::DrawAircraftIcon(LGFX_Sprite& backbuffer, int x, int y, const TrackedAircraft& tracked) const
