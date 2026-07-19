@@ -108,8 +108,6 @@ z://home/dwade/.platformio/packages/framework-arduinoespressif32/libraries/FS/sr
 z://home/dwade/.platformio/packages/framework-arduinoespressif32/libraries/FS/src/vfs_api.h
 z://home/dwade/.platformio/packages/framework-arduinoespressif32/libraries/HTTPClient/src/HTTPClient.cpp
 z://home/dwade/.platformio/packages/framework-arduinoespressif32/libraries/HTTPClient/src/HTTPClient.h
-z://home/dwade/.platformio/packages/framework-arduinoespressif32/libraries/Preferences/src/Preferences.cpp
-z://home/dwade/.platformio/packages/framework-arduinoespressif32/libraries/Preferences/src/Preferences.h
 z://home/dwade/.platformio/packages/framework-arduinoespressif32/libraries/SPI/src/SPI.cpp
 z://home/dwade/.platformio/packages/framework-arduinoespressif32/libraries/SPI/src/SPI.h
 z://home/dwade/.platformio/packages/framework-arduinoespressif32/libraries/Update/src/HttpsOTAUpdate.cpp
@@ -231,6 +229,7 @@ z://home/dwade/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32
 z://home/dwade/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_rom/include/esp_rom_gpio.h
 z://home/dwade/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_rom/include/esp_rom_md5.h
 z://home/dwade/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_rom/include/esp_rom_sys.h
+z://home/dwade/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_system/include/esp_debug_helpers.h
 z://home/dwade/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_system/include/esp_private/crosscore_int.h
 z://home/dwade/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_system/include/esp_system.h
 z://home/dwade/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_system/include/esp_task.h

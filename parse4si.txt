@@ -1,6 +1,5 @@
 z://home/dwade/my-M5Core-dev/adsb-m5/include/DrawHelpers.h
 z://home/dwade/my-M5Core-dev/adsb-m5/include/JsonParser.h
-z://home/dwade/my-M5Core-dev/adsb-m5/include/LGFX.h
 z://home/dwade/my-M5Core-dev/adsb-m5/include/PlaneIcons.h
 z://home/dwade/my-M5Core-dev/adsb-m5/include/WiFiManagerHelpers.h
 z://home/dwade/my-M5Core-dev/adsb-m5/src/AircraftManager.cpp
@@ -15,4 +14,6 @@ z://home/dwade/my-M5Core-dev/adsb-m5/src/models/Aircraft.h
 z://home/dwade/my-M5Core-dev/adsb-m5/src/models/TrackedAircraft.h
 z://home/dwade/my-M5Core-dev/adsb-m5/src/OpenSkyAuthTokenHandler.cpp
 z://home/dwade/my-M5Core-dev/adsb-m5/src/OpenSkyAuthTokenHandler.h
+z://home/dwade/my-M5Core-dev/adsb-m5/src/Preferences.cpp
+z://home/dwade/my-M5Core-dev/adsb-m5/src/Preferences.h
 z:
