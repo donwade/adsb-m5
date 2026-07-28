@@ -51,8 +51,9 @@ void ConfigurationWebServer::Initialise() {
 
         // read all values up front so the processor lambda can capture by value
         prefs.begin("config", true);
-        const String latitude = prefs.getString("latitude", DEFAULT_LAT);
-        const String longitude = prefs.getString("longitude", DEFAULT_LONG);
+        String latitude = prefs.getString("latitude", DEFAULT_LAT);
+        String longitude = prefs.getString("longitude", DEFAULT_LONG);
+        
         const String openskyClientId = prefs.getString("opensky-id", DEFAULT_CID);
         String openskySecret = prefs.getString("opensky-secret", DEFAULT_SECRET);
         const String radius = prefs.getString("radius", ".1"); // long/lat window=.1 in size.
@@ -61,6 +62,9 @@ void ConfigurationWebServer::Initialise() {
         const String infoTextEnabled = prefs.getString("infotext", "true");
         const String triangleEnabled = prefs.getString("triangle", "true");
         prefs.end();
+
+        homeLatitude = std::stof(latitude);
+        homeLongitude = std::stof(longitude);
 
         // mask secret before sending to client
         std::fill(openskySecret.begin(), openskySecret.end(), '*');
@@ -128,11 +132,11 @@ void ConfigurationWebServer::Initialise() {
     server.begin();
 }
 
-const String ConfigurationWebServer::GetStoredString(const char* key)
+const String ConfigurationWebServer::GetStoredString(const char* key, const char *backup)
 {
     prefs.begin("config", true);
-    const String value = prefs.getString(key, "");
-    log_w(">>>> key[%s] = %s\n", key, value.c_str());
+    const String value = prefs.getString(key, backup);
+    //log_w(">>>> key[%s] = %s\n", key, value.c_str());
     prefs.end();
     return value;
 }

@@ -15,6 +15,7 @@ private:
     double lat = 0.0;
     double lon = 0.0;
     double rad = 0.2;
+
     std::map<String, TrackedAircraft> trackedAircraft;
 
     bool displayInfoText = true;
@@ -39,6 +40,8 @@ public:
     {
     }
     ~AircraftManager() = default;
+
+    uint16_t activePlaneCnt = 0;
 
     void Initialise();
     void Update();

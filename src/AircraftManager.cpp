@@ -5,16 +5,31 @@ constexpr int SCREEN_SIZE_DIV_2 = (SCREEN_SIZE / 2);
 
 #include <ArduinoJson.h>
 
+// set defaults without going thru webconfig page.
+
+#ifdef xLONGITUDE
+	#define DEFAULT_LONG xLONGITUDE
+#else
+	#define DEFAULT_LONG ""
+#endif
+
+#ifdef xLATITUDE
+	#define DEFAULT_LAT xLONGITUDE
+#else
+	#define DEFAULT_LAT ""
+#endif
+
+
 void AircraftManager::Initialise()
 {
     // get centre point + radius
-    lat = configServer.GetStoredString("latitude").toDouble();
-    lon = configServer.GetStoredString("longitude").toDouble();
-    rad = configServer.GetStoredString("radius").toDouble();
+    lat = configServer.GetStoredString("latitude", xLATITUDE).toDouble();
+    lon = configServer.GetStoredString("longitude", xLONGITUDE).toDouble();
+    rad = configServer.GetStoredString("radius",".1").toDouble();
 
     // configuration
-    const String renderText = configServer.GetStoredString("infotext");
-    const String renderTris = configServer.GetStoredString("triangle");
+    const String renderText = configServer.GetStoredString("infotext", "true");
+    const String renderTris = configServer.GetStoredString("triangle", "false");
     if (!renderText.isEmpty()) displayInfoText = renderText == "true" ? true : false;
     if (!renderTris.isEmpty()) displayTriangles = renderTris == "true" ? true : false;
 
@@ -25,7 +40,7 @@ void AircraftManager::Initialise()
     constexpr int TOKEN_BUFFER = 3;
     int dailyRequestBudget = ANONYMOUS_TOKENS_PER_DAY - TOKEN_BUFFER; // non-authed tokens minus buffer
 
-    const String token = authHandler.GetValidToken(configServer.GetStoredString("opensky-id"), configServer.GetStoredString("opensky-secret"));
+    const String token = authHandler.GetValidToken(configServer.GetStoredString("opensky-id", OPENSKY_CLIENTID), configServer.GetStoredString("opensky-secret", OPENSKY_SECRET));
     if (!token.isEmpty())
         dailyRequestBudget = AUTHED_TOKENS_PER_DAY - TOKEN_BUFFER; // authed tokens minus buffer
 
@@ -42,8 +57,8 @@ void AircraftManager::Update()
 
         // auth
         const String token = authHandler.GetValidToken(
-            configServer.GetStoredString("opensky-id"),
-            configServer.GetStoredString("opensky-secret")
+            configServer.GetStoredString("opensky-id", OPENSKY_CLIENTID),
+            configServer.GetStoredString("opensky-secret", OPENSKY_SECRET)
         );
 
         std::vector<std::pair<String, String>> headers = {};
@@ -97,9 +112,15 @@ void AircraftManager::Draw(LGFX_Sprite& backbuffer)
 {
     DrawRadarCircles(backbuffer);
 
+	uint16_t active = 0;
+
+//	float homeLatitude = std::stof(prefs.getString("latitude", DEFAULT_LAT));/
+//	float homeLongitude = std::stof(prefs.getString("longitude", DEFAULT_LONG));
+	
     for (auto& [icao, tracked] : trackedAircraft) {
         if (tracked.state.onGround) continue;
 
+		active++;
         tracked.Tick();
         auto [predLat, predLon] = tracked.GetDisplayPosition();
         auto [x, y] = ProjectCoordinateToScreen(predLat, predLon);
@@ -112,6 +133,8 @@ void AircraftManager::Draw(LGFX_Sprite& backbuffer)
         else
             backbuffer.fillCircle(x, y, 3, lgfx::color888(0, 255, 0));
     }
+    activePlaneCnt = active;
+    
 }
 
 void AircraftManager::DrawRadarCircles(LGFX_Sprite& backbuffer) const
@@ -151,8 +174,15 @@ void AircraftManager::DrawAircraftInfo(LGFX_Sprite& backbuffer, int x, int y, co
     backbuffer.setTextSize(1);
     backbuffer.setTextColor(lgfx::color888(0, 128, 0));
     backbuffer.drawString(tracked.state.callsign, x + 5, y + 5);
-    backbuffer.drawString(String(tracked.state.velocity) + "m/s", x + 5, y + 5 + lineHeight);
-    backbuffer.drawString(String(tracked.state.baroAltitude) + "m", x + 5, y + 5 + lineHeight * 2);
+    backbuffer.drawString(String((int)(tracked.state.velocity * 2.23694)) + " mph", x + 5, y + 5 + lineHeight);
+    float altFeet = tracked.state.baroAltitude * 3.281;
+    if (altFeet < 10000)
+		backbuffer.setTextColor(lgfx::color888(0, 128, 128));
+	else if (altFeet < 25000)
+		backbuffer.setTextColor(lgfx::color888(0, 128, 0));
+	else 	
+		backbuffer.setTextColor(lgfx::color888(128, 0, 0));
+    backbuffer.drawString(String((int)altFeet) + " ft", x + 5, y + 5 + lineHeight * 2);
 }
 
 void AircraftManager::DrawAircraftIcon(LGFX_Sprite& backbuffer, int x, int y, const TrackedAircraft& tracked) const

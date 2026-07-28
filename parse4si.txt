@@ -12,8 +12,8 @@ z://home/dwade/my-M5Core-dev/adsb-m5/src/main.cpp
 z://home/dwade/my-M5Core-dev/adsb-m5/src/models/Aircraft.cpp
 z://home/dwade/my-M5Core-dev/adsb-m5/src/models/Aircraft.h
 z://home/dwade/my-M5Core-dev/adsb-m5/src/models/TrackedAircraft.h
+z://home/dwade/my-M5Core-dev/adsb-m5/src/NewPreferences.cpp
+z://home/dwade/my-M5Core-dev/adsb-m5/src/NewPreferences.h
 z://home/dwade/my-M5Core-dev/adsb-m5/src/OpenSkyAuthTokenHandler.cpp
 z://home/dwade/my-M5Core-dev/adsb-m5/src/OpenSkyAuthTokenHandler.h
-z://home/dwade/my-M5Core-dev/adsb-m5/src/Preferences.cpp
-z://home/dwade/my-M5Core-dev/adsb-m5/src/Preferences.h
 z:

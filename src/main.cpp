@@ -40,6 +40,9 @@ void setup()
   Serial.begin(115200);
   delay(1000); // avoids immediate serial output being cut off - uncomment if needed
 
+  esp_log_level_set("wifi", ESP_LOG_WARN);
+
+
   // initialise LGFX + screen
   tft.init();
   tft.setRotation(2); // portrait, flipped 180
@@ -78,7 +81,7 @@ void loop()
   // draw cycle
   backbuffer.fillScreen(lgfx::color888(0, 0, 0));
 
-  String renderScanlines = configServer.GetStoredString("scanline");
+  String renderScanlines = configServer.GetStoredString("scanline","true");
   if (renderScanlines.isEmpty() || renderScanlines == "true") {
         DrawScanLines(backbuffer,
       SCREEN_SIZE_DIV_2 - 1,
