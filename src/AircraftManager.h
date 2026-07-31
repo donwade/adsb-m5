@@ -47,3 +47,26 @@ public:
     void Update();
     void Draw(LGFX_Sprite& backbuffer);
 };
+
+//------------------------------------------------------------------------------
+// set defaults without going thru webconfig page.
+
+#ifdef GPS_LNG
+	#define DEFAULT_LONG GPS_LNG
+#else
+	#define DEFAULT_LONG ""
+#endif
+
+#ifdef GPS_LAT
+	#define DEFAULT_LAT GPS_LNG
+#else
+	#define DEFAULT_LAT ""
+#endif
+
+#ifdef GPS_NAME
+	#define DEFAULT_NAME GPS_NAME
+#else
+	#define DEFAULT_NAME "unknown"
+#endif
+
+

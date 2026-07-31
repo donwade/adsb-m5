@@ -5,26 +5,11 @@ constexpr int SCREEN_SIZE_DIV_2 = (SCREEN_SIZE / 2);
 
 #include <ArduinoJson.h>
 
-// set defaults without going thru webconfig page.
-
-#ifdef xLONGITUDE
-	#define DEFAULT_LONG xLONGITUDE
-#else
-	#define DEFAULT_LONG ""
-#endif
-
-#ifdef xLATITUDE
-	#define DEFAULT_LAT xLONGITUDE
-#else
-	#define DEFAULT_LAT ""
-#endif
-
-
 void AircraftManager::Initialise()
 {
     // get centre point + radius
-    lat = configServer.GetStoredString("latitude", xLATITUDE).toDouble();
-    lon = configServer.GetStoredString("longitude", xLONGITUDE).toDouble();
+    lat = configServer.GetStoredString("latitude", GPS_LAT).toDouble();
+    lon = configServer.GetStoredString("longitude", GPS_LNG).toDouble();
     rad = configServer.GetStoredString("radius",".1").toDouble();
 
     // configuration
@@ -116,6 +101,8 @@ void AircraftManager::Draw(LGFX_Sprite& backbuffer)
 
 //	float homeLatitude = std::stof(prefs.getString("latitude", DEFAULT_LAT));/
 //	float homeLongitude = std::stof(prefs.getString("longitude", DEFAULT_LONG));
+
+	tft.setTextSize(1); // declare it officially.
 	
     for (auto& [icao, tracked] : trackedAircraft) {
         if (tracked.state.onGround) continue;

@@ -69,9 +69,13 @@ void setup()
   tft.setTextColor(lgfx::color888(0, 255, 0));
   tft.setTextSize(2);
   tft.drawCentreString("Flight Tracker", tft.width() / 2, 8);
-  tft.setTextColor(lgfx::color888(0, 120, 0));
+
+  tft.setTextColor(lgfx::color888(255, 255, 0));
+  tft.setTextSize(2);
+   //tft.drawCentreString("Credit: Anthony Sturdy", tft.width() / 2, tft.height() - 14);
+  tft.drawCentreString(DEFAULT_NAME, tft.width() / 2, tft.height() - 14);
+
   tft.setTextSize(1);
-  tft.drawCentreString("Credit: Anthony Sturdy", tft.width() / 2, tft.height() - 14);
 }
 
 void loop()

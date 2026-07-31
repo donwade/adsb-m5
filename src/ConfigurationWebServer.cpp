@@ -6,14 +6,14 @@ extern const char *CONFIG_HTML;
 #if 1
 // set defaults without going thru webconfig page.
 
-#ifdef xLONGITUDE
-	#define DEFAULT_LONG xLONGITUDE
+#ifdef GPS_LNG
+	#define DEFAULT_LONG GPS_LNG
 #else
 	#define DEFAULT_LONG ""
 #endif
 
-#ifdef xLATITUDE
-	#define DEFAULT_LAT xLONGITUDE
+#ifdef GPS_LAT
+	#define DEFAULT_LAT GPS_LNG
 #else
 	#define DEFAULT_LAT ""
 #endif
@@ -51,8 +51,8 @@ void ConfigurationWebServer::Initialise() {
 
         // read all values up front so the processor lambda can capture by value
         prefs.begin("config", true);
-        String latitude = prefs.getString("latitude", DEFAULT_LAT);
-        String longitude = prefs.getString("longitude", DEFAULT_LONG);
+        const String latitude = prefs.getString("latitude", DEFAULT_LAT);
+        const String longitude = prefs.getString("longitude", DEFAULT_LONG);
         
         const String openskyClientId = prefs.getString("opensky-id", DEFAULT_CID);
         String openskySecret = prefs.getString("opensky-secret", DEFAULT_SECRET);
@@ -63,8 +63,8 @@ void ConfigurationWebServer::Initialise() {
         const String triangleEnabled = prefs.getString("triangle", "true");
         prefs.end();
 
-        homeLatitude = std::stof(latitude);
-        homeLongitude = std::stof(longitude);
+        homeLatitude = std::stof(latitude.c_str());
+        homeLongitude = std::stof(longitude.c_str());
 
         // mask secret before sending to client
         std::fill(openskySecret.begin(), openskySecret.end(), '*');
